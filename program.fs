@@ -4,15 +4,15 @@ open System.Windows.Forms
 open TextAnalysis
 
 // ---------- Colors ----------
-let bgColor = Color.FromArgb(30, 30, 46)
-let cardColor = Color.FromArgb(49, 50, 68)
-let textColor = Color.FromArgb(205, 214, 244)
-let blue = Color.FromArgb(137, 180, 250)
-let green = Color.FromArgb(166, 227, 161)
-let pink = Color.FromArgb(245, 194, 231)
-let yellow = Color.FromArgb(249, 226, 175)
-let peach = Color.FromArgb(250, 179, 135)
-let teal = Color.FromArgb(148, 226, 213)
+let bgColor = Color.FromArgb(245, 247, 250)
+let cardColor = Color.FromArgb(255, 255, 255)
+let textColor = Color.FromArgb(45, 55, 72)
+let blue = Color.FromArgb(37, 99, 235)
+let green = Color.FromArgb(16, 163, 116)
+let pink = Color.FromArgb(235, 70, 105)
+let yellow = Color.FromArgb(217, 119, 6)
+let peach = Color.FromArgb(234, 88, 12)
+let teal = Color.FromArgb(13, 148, 136)
 
 // ---------- UI helpers ----------
 let makeButton (text: string) (color: Color) =
@@ -45,3 +45,40 @@ let sectionLabel (text: string) =
     new Label(
         Text = text, Dock = DockStyle.Top, Height = 30, ForeColor = textColor,
         Font = new Font("Segoe UI", 11.0f, FontStyle.Bold))
+
+[<EntryPoint; STAThread>]
+let main _ =
+    Application.EnableVisualStyles()
+
+    let form =
+        new Form(
+            Text = "Text Analyzer", Width = 1150, Height = 720,
+            MinimumSize = Size(900, 600), BackColor = bgColor,
+            StartPosition = FormStartPosition.CenterScreen)
+
+    // ---------- Header ----------
+    let header =
+        new Label(
+            Text = "Text Analyzer", Dock = DockStyle.Top, Height = 60,
+            ForeColor = blue, Font = new Font("Segoe UI", 20.0f, FontStyle.Bold),
+            TextAlign = ContentAlignment.MiddleLeft, Padding = Padding(15, 0, 0, 0))
+
+    // ---------- Left side: input ----------
+    let input =
+        new TextBox(
+            Multiline = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill,
+            BackColor = cardColor, ForeColor = textColor, BorderStyle = BorderStyle.None,
+            MaxLength = Int32.MaxValue, Font = new Font("Segoe UI", 11.0f))
+
+    let loadBtn = makeButton "Load .txt File" blue
+    let analyzeBtn = makeButton "Analyze" green
+    let clearBtn = makeButton "Clear" pink
+
+    let buttons =
+        new FlowLayoutPanel(Dock = DockStyle.Top, Height = 50, Padding = Padding(0, 5, 0, 5))
+    buttons.Controls.AddRange([| loadBtn :> Control; analyzeBtn; clearBtn |])
+
+    let leftPanel = new Panel(Dock = DockStyle.Fill, Margin = Padding(0, 0, 10, 0))
+    leftPanel.Controls.Add input
+    leftPanel.Controls.Add buttons
+    leftPanel.Controls.Add(sectionLabel "Your text")
