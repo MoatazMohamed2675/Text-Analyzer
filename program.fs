@@ -82,3 +82,58 @@ let main _ =
     leftPanel.Controls.Add input
     leftPanel.Controls.Add buttons
     leftPanel.Controls.Add(sectionLabel "Your text")
+
+    // ---------- Right side: cards ----------
+    let (wordsCard, wordsVal) = makeCard "Words" blue
+    let (sentCard, sentVal) = makeCard "Sentences" green
+    let (paraCard, paraVal) = makeCard "Paragraphs" pink
+    let (avgSentCard, avgSentVal) = makeCard "Avg sentence length" yellow
+    let (avgWordCard, avgWordVal) = makeCard "Avg word length" peach
+    let (readCard, readVal) = makeCard "Readability" teal
+
+    let cards =
+        new TableLayoutPanel(Dock = DockStyle.Top, Height = 190, ColumnCount = 3, RowCount = 2)
+    for _ in 1 .. 3 do
+        cards.ColumnStyles.Add(ColumnStyle(SizeType.Percent, 33.33f)) |> ignore
+    for _ in 1 .. 2 do
+        cards.RowStyles.Add(RowStyle(SizeType.Percent, 50.0f)) |> ignore
+    cards.Controls.Add(wordsCard, 0, 0)
+    cards.Controls.Add(sentCard, 1, 0)
+    cards.Controls.Add(paraCard, 2, 0)
+    cards.Controls.Add(avgSentCard, 0, 1)
+    cards.Controls.Add(avgWordCard, 1, 1)
+    cards.Controls.Add(readCard, 2, 1)
+
+    // ---------- Right side: options ----------
+    let topLabel = new Label(Text = "Top words:", AutoSize = true, ForeColor = textColor, Margin = Padding(5, 8, 5, 0))
+    let topN = new NumericUpDown(Minimum = 1M, Maximum = 100M, Value = 10M, Width = 60)
+    let ignoreCommon = new CheckBox(Text = "Ignore common words", AutoSize = true, ForeColor = textColor, Margin = Padding(20, 6, 0, 0))
+    let options = new FlowLayoutPanel(Dock = DockStyle.Top, Height = 45, Padding = Padding(0, 8, 0, 0))
+    options.Controls.AddRange([| topLabel :> Control; topN; ignoreCommon |])
+
+    // ---------- Right side: grid ----------
+    let grid =
+        new DataGridView(
+            Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false,
+            RowHeadersVisible = false, BackgroundColor = cardColor,
+            BorderStyle = BorderStyle.None, EnableHeadersVisualStyles = false,
+            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+            SelectionMode = DataGridViewSelectionMode.FullRowSelect)
+    grid.Columns.Add("rank", "#") |> ignore
+    grid.Columns.Add("word", "Word") |> ignore
+    grid.Columns.Add("count", "Count") |> ignore
+    grid.ColumnHeadersDefaultCellStyle.BackColor <- bgColor
+    grid.ColumnHeadersDefaultCellStyle.ForeColor <- blue
+    grid.DefaultCellStyle.BackColor <- cardColor
+    grid.DefaultCellStyle.ForeColor <- textColor
+    grid.DefaultCellStyle.SelectionBackColor <- blue
+    grid.DefaultCellStyle.SelectionForeColor <- bgColor
+    grid.GridColor <- bgColor
+
+    let rightPanel = new Panel(Dock = DockStyle.Fill)
+    rightPanel.Controls.Add grid
+    rightPanel.Controls.Add options
+    rightPanel.Controls.Add cards
+
+    // ---------- Main layout ----------
+    let mainLayout = new TableLayoutPanel(Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Padding = Padding(12))
