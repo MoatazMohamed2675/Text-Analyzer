@@ -137,3 +137,57 @@ let main _ =
 
     // ---------- Main layout ----------
     let mainLayout = new TableLayoutPanel(Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Padding = Padding(12))
+    mainLayout.ColumnStyles.Add(ColumnStyle(SizeType.Percent, 45.0f)) |> ignore
+    mainLayout.ColumnStyles.Add(ColumnStyle(SizeType.Percent, 55.0f)) |> ignore
+    mainLayout.RowStyles.Add(RowStyle(SizeType.Percent, 100.0f)) |> ignore
+    mainLayout.Controls.Add(leftPanel, 0, 0)
+    mainLayout.Controls.Add(rightPanel, 1, 0)
+
+    form.Controls.Add mainLayout
+    form.Controls.Add header
+
+    // ---------- Logic ----------
+    let refresh () =
+        let text = input.Text
+        match String.IsNullOrWhiteSpace text with
+        | true -> ()
+        | false ->
+            let avgSent = avgSentenceLength text
+            wordsVal.Text <- string (countWords text)
+            sentVal.Text <- string (countSentences text)
+            paraVal.Text <- string (countParagraphs text)
+            avgSentVal.Text <- sprintf "%.1f" avgSent
+            avgWordVal.Text <- sprintf "%.1f" (avgWordLength text)
+            readVal.Text <- readabilityLevel avgSent
+
+            grid.Rows.Clear()
+            topWords (int topN.Value) ignoreCommon.Checked text
+            |> Seq.iteri (fun i (w, c) -> grid.Rows.Add([| box (i + 1); box w; box c |]) |> ignore)
+
+    loadBtn.Click.Add(fun _ ->
+        use dlg = new OpenFileDialog(Filter = "Text files|*.txt")
+        match dlg.ShowDialog() with
+        | DialogResult.OK ->
+            match readFile dlg.FileName with
+            | Some content ->
+                input.Text <- content
+                refresh ()
+            | None -> MessageBox.Show("File not found") |> ignore
+        | _ -> ())
+
+    analyzeBtn.Click.Add(fun _ ->
+        match String.IsNullOrWhiteSpace input.Text with
+        | true -> MessageBox.Show("Please enter or load some text first.", "Text Analyzer") |> ignore
+        | false -> refresh ())
+
+    clearBtn.Click.Add(fun _ ->
+        input.Clear()
+        grid.Rows.Clear()
+        [ wordsVal; sentVal; paraVal; avgSentVal; avgWordVal ] |> List.iter (fun l -> l.Text <- "0")
+        readVal.Text <- "N/A")
+
+    topN.ValueChanged.Add(fun _ -> refresh ())
+    ignoreCommon.CheckedChanged.Add(fun _ -> refresh ())
+
+    Application.Run form
+    0
