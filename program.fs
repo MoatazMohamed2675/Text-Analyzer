@@ -1,25 +1,27 @@
+
 open System
 open System.Drawing
 open System.Windows.Forms
 open TextAnalysis
 
 // ---------- Colors ----------
-let bgColor = Color.FromArgb(245, 247, 250)
-let cardColor = Color.FromArgb(255, 255, 255)
-let textColor = Color.FromArgb(45, 55, 72)
-let blue = Color.FromArgb(37, 99, 235)
-let green = Color.FromArgb(16, 163, 116)
-let pink = Color.FromArgb(235, 70, 105)
-let yellow = Color.FromArgb(217, 119, 6)
-let peach = Color.FromArgb(234, 88, 12)
-let teal = Color.FromArgb(13, 148, 136)
+let bgColor = Color.FromArgb(25, 27, 32)
+let cardColor = Color.FromArgb(36, 39, 46)
+let textColor = Color.FromArgb(232, 232, 226)
+
+let blue = Color.FromArgb(212, 175, 110)     
+let green = Color.FromArgb(123, 184, 153)    
+let pink = Color.FromArgb(204, 139, 151)     
+let yellow = Color.FromArgb(224, 190, 117)   
+let peach = Color.FromArgb(210, 151, 119)    
+let teal = Color.FromArgb(112, 177, 174)     
 
 // ---------- UI helpers ----------
 let makeButton (text: string) (color: Color) =
     let b =
         new Button(
             Text = text, AutoSize = true, FlatStyle = FlatStyle.Flat,
-            BackColor = color, ForeColor = bgColor,
+            BackColor = color, ForeColor = Color.FromArgb(25, 27, 32),
             Font = new Font("Segoe UI", 10.0f, FontStyle.Bold),
             Padding = Padding(8, 4, 8, 4), Margin = Padding(0, 0, 8, 0),
             Cursor = Cursors.Hand)
@@ -119,16 +121,24 @@ let main _ =
             BorderStyle = BorderStyle.None, EnableHeadersVisualStyles = false,
             AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
             SelectionMode = DataGridViewSelectionMode.FullRowSelect)
+
     grid.Columns.Add("rank", "#") |> ignore
     grid.Columns.Add("word", "Word") |> ignore
     grid.Columns.Add("count", "Count") |> ignore
-    grid.ColumnHeadersDefaultCellStyle.BackColor <- bgColor
-    grid.ColumnHeadersDefaultCellStyle.ForeColor <- blue
+
+    grid.ColumnHeadersDefaultCellStyle.BackColor <-Color.FromArgb(47, 50, 58)
+    grid.ColumnHeadersDefaultCellStyle.ForeColor <-Color.FromArgb(212, 175, 110)
+    grid.ColumnHeadersDefaultCellStyle.SelectionBackColor <- Color.FromArgb(47, 50, 58)
+    grid.ColumnHeadersDefaultCellStyle.SelectionForeColor <-Color.FromArgb(212, 175, 110)
+
     grid.DefaultCellStyle.BackColor <- cardColor
     grid.DefaultCellStyle.ForeColor <- textColor
-    grid.DefaultCellStyle.SelectionBackColor <- blue
-    grid.DefaultCellStyle.SelectionForeColor <- bgColor
-    grid.GridColor <- bgColor
+
+    grid.DefaultCellStyle.SelectionBackColor <- Color.FromArgb(78, 70, 57)
+    grid.DefaultCellStyle.SelectionForeColor <- Color.White
+
+    grid.GridColor <- Color.FromArgb(54, 57, 64)
+    grid.BackgroundColor <- cardColor
 
     let rightPanel = new Panel(Dock = DockStyle.Fill)
     rightPanel.Controls.Add grid
