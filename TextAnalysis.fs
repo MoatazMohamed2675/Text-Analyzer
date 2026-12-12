@@ -1,6 +1,7 @@
 module TextAnalysis
 open System
 open System.IO
+open System.Text.RegularExpressions
 let readFile (path: string) =
     match File.Exists path with
     | true -> Some (File.ReadAllText path)
